@@ -148,3 +148,17 @@
   background: #fdecea;
   color: #c62828;
 }
+
+/* ── iPad: bigger fractions and answer buttons ── */
+@media (min-width: 700px) and (min-height: 600px) {
+  #game-fractions { max-width: 680px; gap: 24px; }
+  #fractions-progress { font-size: 1.1rem; }
+  #fractions-arena { gap: 40px; padding: 48px 24px; min-height: 240px; }
+  .frac-numerator,
+  .frac-denominator { font-size: 4.5rem; }
+  .frac-bar { height: 6px; min-width: 80px; }
+  .compare-result { font-size: 3.6rem; min-width: 60px; }
+  #fractions-buttons { gap: 20px; }
+  .cmp-btn { max-width: 160px; padding: 26px 8px; font-size: 2.6rem; }
+  .frac-feedback { font-size: 1.2rem; padding: 14px 20px; }
+}

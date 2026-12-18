@@ -4,7 +4,14 @@
   --bf-size: 8;                 /* overwritten from BF_SIZE in blockfun.js */
   --bf-gap: 3px;
   --bf-pad: 6px;
-  --bf-board: min(calc(100vw - 32px), 380px);
+  --bf-board-max: 380px;
+  /* The tray under the board is 3 cells tall, so the board plus tray is
+     (1 + 3/size) boards; scores, gaps and padding take ~114px more. */
+  --bf-board: max(200px, min(
+    var(--app-w) - 32px,
+    (var(--app-h) - 114px) / (1 + 3 / var(--bf-size)),
+    var(--bf-board-max)
+  ));
   --bf-cell: calc((var(--bf-board) - 2 * var(--bf-pad) - (var(--bf-size) - 1) * var(--bf-gap)) / var(--bf-size));
 }
 
@@ -263,4 +270,52 @@
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
+}
+
+/* ── iPad portrait: a bigger board ── */
+@media (min-width: 700px) and (min-height: 700px) {
+  :root { --bf-board-max: 600px; --bf-gap: 4px; --bf-pad: 8px; }
+  .bf-score-box { min-width: 110px; padding: 8px 18px; }
+  .bf-score-label { font-size: 0.8rem; }
+  #blockfun-score, #blockfun-best { font-size: 1.8rem; }
+  #blockfun-popup { font-size: 2rem; }
+}
+
+/* ── Landscape: board on the left, scores and a vertical tray on the right ── */
+@media (orientation: landscape) and (min-width: 600px) {
+  :root {
+    --bf-board: max(200px, min(var(--app-h) - 64px, (var(--app-w) - 72px) * 0.62, 660px));
+    --bf-side-w: calc(var(--bf-cell) * 3.2);
+  }
+  #game-blockfun {
+    display: grid;
+    grid-template-columns: auto var(--bf-side-w);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "board scores"
+      "board tray";
+    justify-content: center;
+    align-content: center;
+    column-gap: 40px;
+    row-gap: 12px;
+  }
+  #blockfun-board-wrap { grid-area: board; }
+  #blockfun-scores {
+    grid-area: scores;
+    width: var(--bf-side-w);
+    gap: 8px;
+  }
+  .bf-score-box { min-width: 0; flex: 1; padding: 6px 10px; }
+  #blockfun-tray {
+    grid-area: tray;
+    flex-direction: column;
+    gap: 8px;
+    width: var(--bf-side-w);
+  }
+  .bf-slot {
+    width: 100%;
+    height: auto;
+    flex: 1;
+    min-height: calc(var(--bf-cell) * 2);
+  }
 }

@@ -386,6 +386,13 @@ gridEl.addEventListener('pointercancel', () => {
   clearHighlight();
 });
 
+// Rotating the iPad mid-swipe resizes the grid; drop the half-made selection
+window.addEventListener('resize', () => {
+  if (!isSelecting) return;
+  isSelecting = false;
+  clearHighlight();
+});
+
 function validateSelection() {
   if (currentHighlight.size === 0) return;
 

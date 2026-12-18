@@ -1,4 +1,4 @@
-const CACHE = 'wordsearch-v6';
+const CACHE = 'wordsearch-v7';
 
 // Assets to pre-cache on install (for offline support)
 const PRECACHE_ASSETS = [

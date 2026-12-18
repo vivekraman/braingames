@@ -397,6 +397,8 @@ bfTrayEl.addEventListener('pointerup', (e) => {
 
 bfTrayEl.addEventListener('pointercancel', () => bfEndDrag(false));
 bfTrayEl.addEventListener('lostpointercapture', () => bfEndDrag(false));
+// Rotating the iPad mid-drag moves the board out from under the piece
+window.addEventListener('resize', () => bfEndDrag(false));
 
 /* ══════════════════════════════════════════════
    STATE PERSISTENCE

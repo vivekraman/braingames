@@ -100,3 +100,18 @@
 .gram-word.gram-miss {
   animation: gram-miss-flash 0.5s ease-out forwards;
 }
+
+/* ── iPad: a wider page with larger, easier-to-tap words ── */
+@media (min-width: 700px) and (min-height: 600px) {
+  #game-grammar { max-width: 760px; gap: 18px; }
+  #grammar-progress { font-size: 1.1rem; }
+  #grammar-letter { padding: 40px 36px 40px 64px; }
+  #grammar-letter::before { left: 42px; }
+  #grammar-letter-body { font-size: 1.25rem; line-height: 2.1; }
+  .gram-word { padding: 2px 3px; }
+}
+
+/* Landscape: use the width so the letter needs less scrolling */
+@media (orientation: landscape) and (min-width: 900px) {
+  #game-grammar { max-width: 960px; }
+}
